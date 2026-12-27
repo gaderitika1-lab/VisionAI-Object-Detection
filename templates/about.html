@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About VisionAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .about-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .about-heading h1 {
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        .about-heading h1 span {
+            color: #24d8f5;
+        }
+
+        .about-heading p {
+            color: #aab8d0;
+        }
+
+        .about-section {
+            background: #0b1629;
+            border: 1px solid #1b304b;
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .about-section h2 {
+            color: #24d8f5;
+            margin-bottom: 18px;
+        }
+
+        .about-section p {
+            color: #aab8d0;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .about-feature {
+            background: #101d33;
+            border: 1px solid #1b304b;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .about-feature h3 {
+            color: #24d8f5;
+            margin-bottom: 12px;
+        }
+
+        .about-feature p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .technology-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .technology-item {
+            background: #101d33;
+            border: 1px solid #29415f;
+            color: #24d8f5;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .about-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 650px) {
+            .about-heading h1 {
+                font-size: 32px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Vision<span>AI</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/object-detection">Object Detection</a>
+        <a href="/corner-detection">Corner Detection</a>
+    </div>
+
+</nav>
+
+<main class="detect-container">
+
+    <!-- PAGE HEADING -->
+
+    <div class="about-heading">
+
+        <p class="tagline">ABOUT THE PROJECT</p>
+
+        <h1>About <span>VisionAI</span></h1>
+
+        <p>
+            An interactive computer vision application
+            for image analysis and processing.
+        </p>
+
+        <a href="/dashboard" class="card-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- PROJECT INTRODUCTION -->
+
+    <section class="about-section">
+
+        <h2>Project Overview</h2>
+
+        <p>
+            VisionAI is an AI-based computer vision web application
+            developed to perform image analysis using artificial
+            intelligence and image-processing techniques.
+        </p>
+
+        <p>
+            The application allows users to upload images and
+            perform different computer vision operations through
+            a user-friendly web interface.
+        </p>
+
+        <p>
+            VisionAI combines machine learning and image processing
+            to identify objects, detect corner features, and
+            transform images using OpenCV.
+        </p>
+
+    </section>
+
+    <!-- PROJECT OBJECTIVES -->
+
+    <section class="about-section">
+
+        <h2>Project Objectives</h2>
+
+        <p>
+            The main objectives of VisionAI are:
+        </p>
+
+        <p>
+            • To implement AI-based object detection on uploaded images.
+        </p>
+
+        <p>
+            • To identify important corner features using computer vision.
+        </p>
+
+        <p>
+            • To apply image-processing operations such as grayscale,
+            blur, edge detection, sharpening and thresholding.
+        </p>
+
+        <p>
+            • To provide an interactive web interface for image analysis.
+        </p>
+
+        <p>
+            • To display and download processed image results.
+        </p>
+
+    </section>
+
+    <!-- PROJECT MODULES -->
+
+    <section class="about-section">
+
+        <h2>VisionAI Modules</h2>
+
+        <div class="about-features">
+
+            <div class="about-feature">
+
+                <h3>Object Detection</h3>
+
+                <p>
+                    Uses a pretrained YOLO model to detect and
+                    identify supported object classes in images.
+                </p>
+
+            </div>
+
+            <div class="about-feature">
+
+                <h3>Corner Detection</h3>
+
+                <p>
+                    Uses Harris, Shi-Tomasi and FAST algorithms
+                    to identify corner points in images.
+                </p>
+
+            </div>
+
+            <div class="about-feature">
+
+                <h3>Image Processing</h3>
+
+                <p>
+                    Applies grayscale conversion, Gaussian blur,
+                    Canny edge detection, sharpening and
+                    binary thresholding.
+                </p>
+
+            </div>
+
+            <div class="about-feature">
+
+                <h3>Processing History</h3>
+
+                <p>
+                    Displays previously saved image results
+                    and provides options to download them.
+                </p>
+
+            </div>
+
+            <div class="about-feature">
+
+                <h3>Analytics</h3>
+
+                <p>
+                    Displays activity information based on
+                    uploaded images and saved result files.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TECHNOLOGIES -->
+
+    <section class="about-section">
+
+        <h2>Technologies Used</h2>
+
+        <p>
+            VisionAI is developed using the following technologies:
+        </p>
+
+        <div class="technology-list">
+
+            <span class="technology-item">Python</span>
+
+            <span class="technology-item">Flask</span>
+
+            <span class="technology-item">OpenCV</span>
+
+            <span class="technology-item">YOLO</span>
+
+            <span class="technology-item">Ultralytics</span>
+
+            <span class="technology-item">HTML5</span>
+
+            <span class="technology-item">CSS3</span>
+
+            <span class="technology-item">JavaScript</span>
+
+        </div>
+
+    </section>
+
+    <!-- WORKFLOW -->
+
+    <section class="about-section">
+
+        <h2>System Workflow</h2>
+
+        <p>
+            The user uploads an image through the VisionAI
+            web interface. The selected computer vision module
+            processes the image using the appropriate AI model
+            or OpenCV algorithm.
+        </p>
+
+        <p>
+            The generated output is saved in the result folder
+            and displayed on the website. Users can view the
+            result, compare it with the original image, and
+            download the processed output.
+        </p>
+
+    </section>
+
+    <!-- ACTIONS -->
+
+    <section class="about-section">
+
+        <h2>Explore VisionAI</h2>
+
+        <p>
+            Start using the computer vision tools available
+            in the application.
+        </p>
+
+        <div class="about-actions">
+
+            <a href="/dashboard" class="btn primary">
+                Open Dashboard
+            </a>
+
+            <a href="/object-detection" class="btn secondary">
+                Try Object Detection
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | VisionAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Vision<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/object-detection">Object Detection</a>
+        <a href="/corner-detection">Corner Detection</a>
+    </div>
+</nav>
+
+<main class="dashboard-container">
+
+    <div class="dashboard-header">
+        <div>
+            <p class="tagline">VISIONAI CONTROL CENTER</p>
+
+            <h1 class="dashboard-title">
+                Welcome to <span>VisionAI</span>
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Explore computer vision tools and analyze your images.
+            </p>
+        </div>
+    </div>
+
+    <section class="stats-grid">
+
+        <!-- OBJECT DETECTION -->
+
+        <div class="stat-card">
+            <div class="stat-icon">01</div>
+
+            <h3>Object Detection</h3>
+
+            <p>
+                Detect and identify objects in images using AI.
+            </p>
+
+            <a href="/object-detection" class="card-link">
+                Open Module →
+            </a>
+        </div>
+
+        <!-- CORNER DETECTION -->
+
+        <div class="stat-card">
+            <div class="stat-icon">02</div>
+
+            <h3>Corner Detection</h3>
+
+            <p>
+                Identify important corner points using OpenCV.
+            </p>
+
+            <a href="/corner-detection" class="card-link">
+                Open Module →
+            </a>
+        </div>
+
+        <!-- IMAGE PROCESSING -->
+
+        <div class="stat-card">
+            <div class="stat-icon">03</div>
+
+            <h3>Image Processing</h3>
+
+            <p>
+                Apply grayscale, blur, edge detection,
+                sharpening and thresholding.
+            </p>
+
+            <a href="/image-processing" class="card-link">
+                Open Module →
+            </a>
+        </div>
+
+        <!-- DETECTION HISTORY -->
+
+        <div class="stat-card">
+            <div class="stat-icon">04</div>
+
+            <h3>Detection History</h3>
+
+            <p>
+                View previously processed images and results.
+            </p>
+
+            <a href="/history" class="card-link">
+                View History →
+            </a>
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD BOTTOM -->
+
+    <section class="dashboard-bottom">
+
+        <div class="welcome-card">
+
+            <p class="tagline">COMPUTER VISION</p>
+
+            <h2>Transform Images into Intelligence</h2>
+
+            <p>
+                Upload images, detect objects, identify corner
+                features and explore computer vision techniques
+                through an interactive platform.
+            </p>
+
+            <a href="/object-detection" class="btn primary">
+                Start Detection
+            </a>
+
+        </div>
+
+        <!-- QUICK ACCESS -->
+
+        <div class="quick-links">
+
+            <h2>Quick Access</h2>
+
+            <a href="/object-detection">
+                <span>Object Detection</span>
+                <span>→</span>
+            </a>
+
+            <a href="/corner-detection">
+                <span>Corner Detection</span>
+                <span>→</span>
+            </a>
+
+            <a href="/image-processing">
+                <span>Image Processing</span>
+                <span>→</span>
+            </a>
+
+            <a href="/history">
+                <span>Detection History</span>
+                <span>→</span>
+            </a>
+
+            <a href="/analytics">
+                <span>Analytics</span>
+                <span>→</span>
+            </a>
+
+            <a href="/about">
+                <span>About VisionAI</span>
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

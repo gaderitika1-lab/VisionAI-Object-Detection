@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Processing | VisionAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Vision<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/object-detection">Object Detection</a>
+        <a href="/corner-detection">Corner Detection</a>
+    </div>
+</nav>
+
+<main class="detect-container">
+
+    <!-- PAGE HEADING -->
+
+    <div class="detect-heading">
+        <p class="tagline">COMPUTER VISION MODULE</p>
+
+        <h1>Image <span>Processing</span></h1>
+
+        <p>
+            Apply image-processing techniques using OpenCV.
+        </p>
+
+        <a href="/dashboard" class="card-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- IMAGE UPLOAD FORM -->
+
+    <section class="upload-card">
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label for="process-image" class="upload-area">
+
+                <div id="process-placeholder">
+
+                    <div class="upload-symbol">↑</div>
+
+                    <h2>Upload Your Image</h2>
+
+                    <p>Select an image from your computer</p>
+
+                    <span class="upload-format">
+                        JPG · JPEG · PNG · WEBP
+                    </span>
+
+                </div>
+
+                <img
+                    id="process-preview"
+                    src=""
+                    alt="Selected image preview"
+                    style="display: none;"
+                >
+
+            </label>
+
+            <input
+                type="file"
+                name="image"
+                id="process-image"
+                accept=".jpg,.jpeg,.png,.webp"
+                required
+            >
+
+            <div id="process-file-name">
+                No image selected
+            </div>
+
+            <!-- OPERATION SELECT -->
+
+            <div class="algorithm-select">
+
+                <label for="operation">
+                    Select Image Processing Operation
+                </label>
+
+                <select name="operation" id="operation">
+
+                    <option value="grayscale">
+                        Grayscale
+                    </option>
+
+                    <option value="blur">
+                        Gaussian Blur
+                    </option>
+
+                    <option value="edges">
+                        Canny Edge Detection
+                    </option>
+
+                    <option value="sharpen">
+                        Image Sharpening
+                    </option>
+
+                    <option value="threshold">
+                        Binary Thresholding
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="submit"
+                    class="btn primary detect-btn">
+                Process Image
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- IMAGE COMPARISON RESULT -->
+
+    {% if result_image %}
+
+    <section class="result-section">
+
+        <div class="result-heading">
+
+            <p class="tagline">PROCESSING COMPLETE</p>
+
+            <h2>Image <span>Comparison</span></h2>
+
+            <p class="dashboard-subtitle">
+                Compare your original image with the processed output.
+            </p>
+
+        </div>
+
+        <div class="comparison-grid">
+
+            <!-- ORIGINAL IMAGE -->
+
+            <div class="result-image-card">
+
+                <h3>Original Image</h3>
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + original_image) }}"
+                    alt="Original uploaded image"
+                    class="comparison-image"
+                >
+
+            </div>
+
+            <!-- PROCESSED IMAGE -->
+
+            <div class="result-image-card">
+
+                <h3>Processed Image</h3>
+
+                <img
+                    src="{{ url_for('static', filename='results/' + result_image) }}"
+                    alt="Processed image"
+                    class="comparison-image"
+                >
+
+                <a
+                    href="{{ url_for('static', filename='results/' + result_image) }}"
+                    download
+                    class="btn secondary download-btn"
+                >
+                    Download Processed Image
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PROCESSING DETAILS -->
+
+        <div class="detection-details comparison-details">
+
+            <div class="total-card">
+
+                <p>Operation Applied</p>
+
+                <h2>
+                    {% if operation == "grayscale" %}
+                        Grayscale
+                    {% elif operation == "blur" %}
+                        Gaussian Blur
+                    {% elif operation == "edges" %}
+                        Canny Edge Detection
+                    {% elif operation == "sharpen" %}
+                        Image Sharpening
+                    {% elif operation == "threshold" %}
+                        Binary Thresholding
+                    {% else %}
+                        Image Processing
+                    {% endif %}
+                </h2>
+
+            </div>
+
+            <p class="no-detection">
+                The selected OpenCV image-processing technique
+                has been applied successfully.
+            </p>
+
+            <a href="/image-processing" class="btn primary">
+                Process Another Image
+            </a>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+<!-- IMAGE PREVIEW SCRIPT -->
+
+<script>
+const processInput = document.getElementById("process-image");
+const processFileName = document.getElementById("process-file-name");
+const processPreview = document.getElementById("process-preview");
+const processPlaceholder = document.getElementById("process-placeholder");
+
+processInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (file) {
+
+        processFileName.textContent = file.name;
+
+        if (!file.type.startsWith("image/")) {
+
+            processFileName.textContent = "Please select a valid image.";
+
+            processPreview.style.display = "none";
+            processPlaceholder.style.display = "block";
+            processPreview.src = "";
+
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            processPreview.src = event.target.result;
+
+            processPreview.style.display = "block";
+
+            processPlaceholder.style.display = "none";
+        };
+
+        reader.readAsDataURL(file);
+
+    } else {
+
+        processFileName.textContent = "No image selected";
+
+        processPreview.src = "";
+
+        processPreview.style.display = "none";
+
+        processPlaceholder.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>

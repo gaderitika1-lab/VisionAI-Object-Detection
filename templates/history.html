@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Processing History | VisionAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .history-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .history-heading h1 {
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        .history-heading h1 span {
+            color: #24d8f5;
+        }
+
+        .history-heading p {
+            color: #aab8d0;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .history-card {
+            background: #0b1629;
+            border: 1px solid #1b304b;
+            border-radius: 14px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .history-card h2 {
+            color: #24d8f5;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .history-images {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .history-image-box {
+            text-align: center;
+            min-width: 0;
+        }
+
+        .history-image-box p {
+            color: #aab8d0;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .history-image-box img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background: #050b1b;
+            border-radius: 8px;
+        }
+
+        .history-operation {
+            color: #aab8d0;
+            margin: 20px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .history-actions a {
+            text-decoration: none;
+        }
+
+        .empty-history {
+            text-align: center;
+            background: #0b1629;
+            border: 1px solid #1b304b;
+            border-radius: 14px;
+            padding: 50px 25px;
+        }
+
+        .empty-history h2 {
+            color: #24d8f5;
+            margin-bottom: 15px;
+        }
+
+        .empty-history p {
+            color: #aab8d0;
+            margin-bottom: 25px;
+        }
+
+        .history-back {
+            display: inline-block;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 750px) {
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-heading h1 {
+                font-size: 32px;
+            }
+
+            .history-images {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .history-images {
+                grid-template-columns: 1fr;
+            }
+
+            .history-image-box img {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Vision<span>AI</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/object-detection">Object Detection</a>
+        <a href="/corner-detection">Corner Detection</a>
+    </div>
+
+</nav>
+
+<main class="detect-container">
+
+    <!-- PAGE HEADING -->
+
+    <div class="history-heading">
+
+        <p class="tagline">YOUR IMAGE RESULTS</p>
+
+        <h1>Processing <span>History</span></h1>
+
+        <p>
+            View and download images processed by VisionAI.
+        </p>
+
+        <a href="/dashboard" class="card-link history-back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- HISTORY RESULTS -->
+
+    {% if history_items %}
+
+        <div class="history-grid">
+
+            {% for item in history_items %}
+
+                <div class="history-card">
+
+                    <h2>
+                        {{ item.operation }}
+                    </h2>
+
+                    <div class="history-images">
+
+                        <!-- ORIGINAL IMAGE -->
+
+                        <div class="history-image-box">
+
+                            <p>Original Image</p>
+
+                            <img
+                                src="{{ url_for('static', filename='uploads/' + item.original) }}"
+                                alt="Original uploaded image"
+                            >
+
+                        </div>
+
+                        <!-- RESULT IMAGE -->
+
+                        <div class="history-image-box">
+
+                            <p>Processed Result</p>
+
+                            <img
+                                src="{{ url_for('static', filename='results/' + item.result) }}"
+                                alt="Processed result"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <p class="history-operation">
+                        Result file: {{ item.result }}
+                    </p>
+
+                    <div class="history-actions">
+
+                        <a
+                            href="{{ url_for('static', filename='results/' + item.result) }}"
+                            download
+                            class="btn secondary"
+                        >
+                            Download Result
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-history">
+
+            <h2>No Results Found</h2>
+
+            <p>
+                You haven't processed any images yet, or your result
+                images are not available.
+            </p>
+
+            <a href="/image-processing" class="btn primary">
+                Start Image Processing
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

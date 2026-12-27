@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | VisionAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .analytics-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .analytics-heading h1 {
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        .analytics-heading h1 span {
+            color: #24d8f5;
+        }
+
+        .analytics-heading p {
+            color: #aab8d0;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .analytics-card {
+            background: #0b1629;
+            border: 1px solid #1b304b;
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .analytics-card h3 {
+            color: #aab8d0;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .analytics-number {
+            color: #24d8f5;
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .analytics-card p {
+            color: #aab8d0;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .analytics-summary {
+            margin-top: 30px;
+            padding: 30px;
+            background: #0b1629;
+            border: 1px solid #1b304b;
+            border-radius: 14px;
+        }
+
+        .analytics-summary h2 {
+            color: #24d8f5;
+            margin-bottom: 15px;
+        }
+
+        .analytics-summary p {
+            color: #aab8d0;
+            line-height: 1.8;
+        }
+
+        .analytics-actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 800px) {
+            .analytics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 500px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-heading h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Vision<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/object-detection">Object Detection</a>
+        <a href="/corner-detection">Corner Detection</a>
+    </div>
+</nav>
+
+<main class="detect-container">
+
+    <div class="analytics-heading">
+        <p class="tagline">VISIONAI PERFORMANCE OVERVIEW</p>
+
+        <h1>Project <span>Analytics</span></h1>
+
+        <p>
+            Overview of images uploaded and computer vision
+            operations performed by VisionAI.
+        </p>
+
+        <a href="/dashboard" class="card-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <section class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Uploaded Images</h3>
+            <div class="analytics-number">
+                {{ uploaded_images }}
+            </div>
+            <p>Images stored in uploads</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Total Results</h3>
+            <div class="analytics-number">
+                {{ total_results }}
+            </div>
+            <p>Saved output images</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Object Detection</h3>
+            <div class="analytics-number">
+                {{ object_results }}
+            </div>
+            <p>Object detection result images</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Corner Detection</h3>
+            <div class="analytics-number">
+                {{ corner_results }}
+            </div>
+            <p>Corner detection result images</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Image Processing</h3>
+            <div class="analytics-number">
+                {{ image_processing_results }}
+            </div>
+            <p>Processed output images</p>
+        </div>
+
+    </section>
+
+    <section class="analytics-summary">
+
+        <h2>Analytics Summary</h2>
+
+        <p>
+            VisionAI uses computer vision techniques to analyze
+            uploaded images. This page summarizes the activity
+            recorded in the application's upload and result folders.
+        </p>
+
+        <div class="analytics-actions">
+
+            <a href="/history" class="btn secondary">
+                View Processing History
+            </a>
+
+            <a href="/image-processing" class="btn primary">
+                Process New Image
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

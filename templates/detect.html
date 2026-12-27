@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Object Detection | VisionAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Vision<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/object-detection">Object Detection</a>
+        <a href="/corner-detection">Corner Detection</a>
+    </div>
+</nav>
+
+<main class="detect-container">
+
+    <div class="detect-heading">
+        <p class="tagline">DEEP LEARNING MODULE</p>
+        <h1>AI Object <span>Detection</span></h1>
+        <p>
+            Upload an image and let the YOLO neural network
+            identify objects automatically.
+        </p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="upload-card">
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <!-- Upload box with image preview -->
+            <label for="image" class="upload-area">
+
+                <div id="upload-placeholder">
+
+                    <div class="upload-symbol">↑</div>
+
+                    <h2>Upload Your Image</h2>
+
+                    <p>
+                        Select an image from your computer
+                    </p>
+
+                    <span class="upload-format">
+                        JPG · JPEG · PNG · WEBP
+                    </span>
+
+                </div>
+
+                <img
+                    id="image-preview"
+                    src=""
+                    alt="Selected image preview"
+                    style="display: none;"
+                >
+
+            </label>
+
+            <!-- Image file input -->
+            <input
+                type="file"
+                name="image"
+                id="image"
+                accept=".jpg,.jpeg,.png,.webp"
+                required
+            >
+
+            <!-- Selected filename -->
+            <div id="file-name">
+                No image selected
+            </div>
+
+            <!-- AI detection button -->
+            <button type="submit" class="btn primary detect-btn">
+                Detect Objects
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Detection results -->
+    {% if result_image %}
+
+    <section class="result-section">
+
+        <div class="result-heading">
+            <p class="tagline">AI ANALYSIS COMPLETE</p>
+            <h2>Detection <span>Results</span></h2>
+        </div>
+
+        <div class="result-grid">
+
+            <div class="result-image-card">
+                <h3>Detected Image</h3>
+
+                <img
+                    src="{{ url_for('static', filename='results/' + result_image) }}"
+                    alt="Object detection result"
+                    class="result-image"
+                >
+
+                <a
+                    href="{{ url_for('static', filename='results/' + result_image) }}"
+                    download
+                    class="btn secondary download-btn"
+                >
+                    Download Result
+                </a>
+            </div>
+
+            <div class="detection-details">
+
+                <div class="total-card">
+                    <p>Total Objects Detected</p>
+                    <h2>{{ total_objects }}</h2>
+                </div>
+
+                <h3>Detected Objects</h3>
+
+                {% if detections %}
+
+                    {% for item in detections %}
+
+                    <div class="detection-item">
+
+                        <div>
+                            <strong>{{ item.name }}</strong>
+
+                            <p>
+                                Confidence:
+                                {{ item.confidence }}%
+                            </p>
+                        </div>
+
+                        <span class="confidence">
+                            {{ item.confidence }}%
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="no-detection">
+                        No objects detected in this image.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+<script>
+const imageInput = document.getElementById("image");
+const fileName = document.getElementById("file-name");
+const imagePreview = document.getElementById("image-preview");
+const uploadPlaceholder = document.getElementById("upload-placeholder");
+
+imageInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (file) {
+
+        fileName.textContent = file.name;
+
+        // Check that the selected file is an image
+        if (!file.type.startsWith("image/")) {
+            fileName.textContent = "Please select a valid image.";
+            imagePreview.style.display = "none";
+            uploadPlaceholder.style.display = "block";
+            return;
+        }
+
+        // Read image and display preview
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            imagePreview.src = event.target.result;
+
+            imagePreview.style.display = "block";
+
+            uploadPlaceholder.style.display = "none";
+        };
+
+        reader.readAsDataURL(file);
+
+    } else {
+
+        fileName.textContent = "No image selected";
+
+        imagePreview.src = "";
+
+        imagePreview.style.display = "none";
+
+        uploadPlaceholder.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>

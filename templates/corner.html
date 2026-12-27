@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Corner Detection | VisionAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Vision<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/object-detection">Object Detection</a>
+        <a href="/corner-detection">Corner Detection</a>
+    </div>
+</nav>
+
+<main class="detect-container">
+
+    <div class="detect-heading">
+        <p class="tagline">COMPUTER VISION MODULE</p>
+
+        <h1>Corner <span>Detection</span></h1>
+
+        <p>
+            Detect important feature points in images
+            using OpenCV computer vision algorithms.
+        </p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="upload-card">
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label for="corner-image" class="upload-area">
+
+                <div id="corner-placeholder">
+
+                    <div class="upload-symbol">↑</div>
+
+                    <h2>Upload Your Image</h2>
+
+                    <p>Select an image from your computer</p>
+
+                    <span class="upload-format">
+                        JPG · JPEG · PNG · WEBP
+                    </span>
+
+                </div>
+
+                <img
+                    id="corner-preview"
+                    src=""
+                    alt="Selected image preview"
+                    style="display: none;"
+                >
+
+            </label>
+
+            <input
+                type="file"
+                name="image"
+                id="corner-image"
+                accept=".jpg,.jpeg,.png,.webp"
+                required
+            >
+
+            <div id="corner-file-name">
+                No image selected
+            </div>
+
+            <div class="algorithm-select">
+
+                <label for="algorithm">
+                    Select Corner Detection Algorithm
+                </label>
+
+                <select name="algorithm" id="algorithm">
+
+                    <option value="shi-tomasi">
+                        Shi-Tomasi
+                    </option>
+
+                    <option value="harris">
+                        Harris Corner Detection
+                    </option>
+
+                    <option value="fast">
+                        FAST Corner Detection
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="submit"
+                    class="btn primary detect-btn">
+                Detect Corners
+            </button>
+
+        </form>
+
+    </section>
+
+    {% if result_image %}
+
+    <section class="result-section">
+
+        <div class="result-heading">
+            <p class="tagline">IMAGE ANALYSIS COMPLETE</p>
+
+            <h2>Corner Detection <span>Results</span></h2>
+        </div>
+
+        <div class="result-grid">
+
+            <div class="result-image-card">
+
+                <h3>Detected Corner Points</h3>
+
+                <img
+                    src="{{ url_for('static', filename='results/' + result_image) }}"
+                    alt="Corner detection result"
+                    class="result-image"
+                >
+
+                <a
+                    href="{{ url_for('static', filename='results/' + result_image) }}"
+                    download
+                    class="btn secondary download-btn"
+                >
+                    Download Result
+                </a>
+
+            </div>
+
+            <div class="detection-details">
+
+                <div class="total-card">
+                    <p>Total Corners Detected</p>
+                    <h2>{{ total_corners }}</h2>
+                </div>
+
+                <h3>Algorithm Used</h3>
+
+                <div class="detection-item">
+                    <strong>{{ algorithm | upper }}</strong>
+                </div>
+
+                <p class="no-detection">
+                    Yellow markers indicate detected corner points.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+<script>
+const cornerInput = document.getElementById("corner-image");
+const cornerFileName = document.getElementById("corner-file-name");
+const cornerPreview = document.getElementById("corner-preview");
+const cornerPlaceholder = document.getElementById("corner-placeholder");
+
+cornerInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (file) {
+
+        cornerFileName.textContent = file.name;
+
+        if (!file.type.startsWith("image/")) {
+            cornerFileName.textContent = "Please select a valid image.";
+            cornerPreview.style.display = "none";
+            cornerPlaceholder.style.display = "block";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            cornerPreview.src = event.target.result;
+
+            cornerPreview.style.display = "block";
+
+            cornerPlaceholder.style.display = "none";
+        };
+
+        reader.readAsDataURL(file);
+
+    } else {
+
+        cornerFileName.textContent = "No image selected";
+
+        cornerPreview.src = "";
+
+        cornerPreview.style.display = "none";
+
+        cornerPlaceholder.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>
