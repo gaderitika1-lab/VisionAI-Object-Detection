@@ -3,8 +3,15 @@ venv/
 __pycache__/
 *.pyc
 .env
+.DS_Store
+
+# YOLO models
+*.pt
+models/
+
+# Temporary YOLO output
 runs/
+
+# Uploaded and generated images
 static/uploads/
 static/results/
-*.pt
-.DS_Store
